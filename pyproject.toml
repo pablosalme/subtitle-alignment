@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pablosalme-subtitle-alignment"
+version = "1.0.0"
+description = "Align Spanish subtitles to speech and audit word timing"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+asr = ["faster-whisper==1.2.1"]
+synthesis = ["piper-tts==1.9.2"]
+dev = ["ruff==0.12.12"]
+
+[tool.setuptools]
+packages = ["subtitle_sync"]
+
+[tool.ruff]
+line-length = 98
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

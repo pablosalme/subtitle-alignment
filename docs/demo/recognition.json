@@ -1,0 +1,69 @@
+{
+  "words": [
+    {
+      "text": "la",
+      "start": 0.0,
+      "end": 0.58
+    },
+    {
+      "text": "batería",
+      "start": 0.58,
+      "end": 0.9
+    },
+    {
+      "text": "está",
+      "start": 0.9,
+      "end": 1.1
+    },
+    {
+      "text": "al",
+      "start": 1.1,
+      "end": 1.24
+    },
+    {
+      "text": "50%",
+      "start": 1.24,
+      "end": 2.2
+    },
+    {
+      "text": "el",
+      "start": 2.2,
+      "end": 3.32
+    },
+    {
+      "text": "viaje",
+      "start": 3.32,
+      "end": 3.52
+    },
+    {
+      "text": "dura",
+      "start": 3.52,
+      "end": 3.78
+    },
+    {
+      "text": "12",
+      "start": 3.78,
+      "end": 4.1
+    },
+    {
+      "text": "minutos",
+      "start": 4.1,
+      "end": 4.48
+    },
+    {
+      "text": "llegaremos",
+      "start": 4.48,
+      "end": 6.02
+    },
+    {
+      "text": "a",
+      "start": 6.02,
+      "end": 6.24
+    },
+    {
+      "text": "tiempo",
+      "start": 6.24,
+      "end": 6.54
+    }
+  ]
+}

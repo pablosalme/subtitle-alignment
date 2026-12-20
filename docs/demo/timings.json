@@ -1,0 +1,212 @@
+[
+  {
+    "text": "la",
+    "tokens": [
+      "la"
+    ],
+    "asr_ms": [
+      0,
+      580
+    ],
+    "subtitle_ms": [
+      450,
+      580
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  },
+  {
+    "text": "batería",
+    "tokens": [
+      "batería"
+    ],
+    "asr_ms": [
+      580,
+      900
+    ],
+    "subtitle_ms": [
+      580,
+      930
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  },
+  {
+    "text": "está",
+    "tokens": [
+      "está"
+    ],
+    "asr_ms": [
+      900,
+      1100
+    ],
+    "subtitle_ms": [
+      930,
+      1120
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  },
+  {
+    "text": "al",
+    "tokens": [
+      "al"
+    ],
+    "asr_ms": [
+      1100,
+      1240
+    ],
+    "subtitle_ms": [
+      1120,
+      1240
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  },
+  {
+    "text": "50%",
+    "tokens": [
+      "cincuenta",
+      "por",
+      "ciento"
+    ],
+    "asr_ms": [
+      1240,
+      2200
+    ],
+    "subtitle_ms": [
+      1240,
+      2380
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  },
+  {
+    "text": "el",
+    "tokens": [
+      "el"
+    ],
+    "asr_ms": [
+      2200,
+      3320
+    ],
+    "subtitle_ms": [
+      3190,
+      3340
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  },
+  {
+    "text": "viaje",
+    "tokens": [
+      "viaje"
+    ],
+    "asr_ms": [
+      3320,
+      3520
+    ],
+    "subtitle_ms": [
+      3340,
+      3630
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  },
+  {
+    "text": "dura",
+    "tokens": [
+      "dura"
+    ],
+    "asr_ms": [
+      3520,
+      3780
+    ],
+    "subtitle_ms": [
+      3630,
+      3890
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  },
+  {
+    "text": "12",
+    "tokens": [
+      "doce"
+    ],
+    "asr_ms": [
+      3780,
+      4100
+    ],
+    "subtitle_ms": [
+      3890,
+      4160
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  },
+  {
+    "text": "minutos",
+    "tokens": [
+      "minutos"
+    ],
+    "asr_ms": [
+      4100,
+      4480
+    ],
+    "subtitle_ms": [
+      4160,
+      4810
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  },
+  {
+    "text": "llegaremos",
+    "tokens": [
+      "llegaremos"
+    ],
+    "asr_ms": [
+      4480,
+      6020
+    ],
+    "subtitle_ms": [
+      5600,
+      6170
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  },
+  {
+    "text": "a",
+    "tokens": [
+      "a"
+    ],
+    "asr_ms": [
+      6020,
+      6240
+    ],
+    "subtitle_ms": [
+      6170,
+      6280
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  },
+  {
+    "text": "tiempo",
+    "tokens": [
+      "tiempo"
+    ],
+    "asr_ms": [
+      6240,
+      6540
+    ],
+    "subtitle_ms": [
+      6280,
+      6710
+    ],
+    "source": "mfa",
+    "fallback_reason": null
+  }
+]

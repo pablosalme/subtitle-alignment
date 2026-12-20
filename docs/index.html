@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Escucha una voz sintética en español y compara palabra a palabra los tiempos de Whisper y Montreal Forced Aligner. Proyecto de Python de Pablo Salmerón.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Speech Recognition &amp; Subtitle Alignment with Python · Pablo Salmerón">
+  <meta property="og:description" content="Listen to a Spanish speech sample and compare word timings from Whisper and Montreal Forced Aligner. Includes Python code and downloadable subtitles.">
+  <meta property="og:url" content="https://pablosalme.github.io/subtitle-alignment/">
+  <meta property="og:image" content="https://pablosalme.github.io/subtitle-alignment/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Speech recognition and subtitle alignment. The waveform highlights the word llegaremos.">
+  <meta name="theme-color" content="#f6f6f2">
+  <title>Sincronización de subtítulos · Pablo Salmerón</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="https://github.com/pablosalme">
+      <svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true">
+        <rect width="34" height="34" rx="9" fill="#13252d"/>
+        <path d="M7 16v3m5-9v14m5-18v22m5-17v12m5-9v6" stroke="#ffba36" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>Pablo Salmerón
+    </a>
+    <nav>
+      <button id="lang" type="button" lang="en" aria-label="View in English">EN</button>
+      <a class="source" href="https://github.com/pablosalme/subtitle-alignment"><span data-i="source">Código en GitHub</span> <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="kicker" data-i="kicker">Reconocimiento de voz · Python</p>
+      <h1 data-i="title">¿Cuándo empieza cada palabra?</h1>
+      <p data-i="sub">Escucha el mismo audio con los tiempos de Whisper y con los de Montreal Forced Aligner (MFA). Fíjate en las pausas.</p>
+    </section>
+
+    <section class="player" aria-label="Audio y subtítulos" id="player">
+      <div class="topline">
+        <div class="toggle" role="group" id="modes" aria-label="Fuente de los tiempos">
+          <button type="button" id="whisper" aria-pressed="false">Whisper</button>
+          <button type="button" id="mfa" aria-pressed="true" data-i="mfa">Con MFA</button>
+        </div>
+        <span class="voice" data-i="voice">Voz sintética · ES</span>
+      </div>
+      <div id="transcript" lang="es">
+        <p>La batería está al 50%. El viaje dura 12 minutos. Llegaremos a tiempo.</p>
+      </div>
+      <div class="timeline">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <input type="range" id="seek" min="0" max="7083" step="10" value="0" aria-label="Posición en el audio" disabled>
+      </div>
+      <div class="controls">
+        <button id="play" class="play" type="button" aria-label="Reproducir" disabled>
+          <svg width="21" height="21" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="triangle" d="M5 2L18 10 5 18Z"/><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button id="restart" type="button" aria-label="Volver al inicio" disabled><svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M4 3h2v14H4zM16 3 6 10l10 7z"/></svg></button>
+        <span class="clock"><span id="current">0,00</span> <span class="duration" id="duration">/ 7,08 s</span></span>
+        <label class="speed"><span data-i="speed">Velocidad</span>
+          <select id="rate" aria-label="Velocidad">
+            <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option>
+          </select>
+        </label>
+      </div>
+      <audio id="audio" preload="auto" src="demo/speech.wav"></audio>
+      <p id="status" role="status" hidden></p>
+      <noscript><a href="demo/speech.wav">Audio</a> · <a href="demo/subtitles.vtt">WebVTT</a></noscript>
+    </section>
+
+    <section class="inspector" id="inspector" aria-label="Detalle de la palabra">
+      <div class="tip">
+        <span class="kicker" data-i="compare">Inicio de cada palabra</span>
+        <span data-i="hint">Selecciona una palabra en el reproductor.</span>
+      </div>
+      <div class="detail">
+        <h2 id="selected" lang="es">llegaremos</h2>
+        <button id="snippet" type="button" disabled><span aria-hidden="true">▶</span> <span data-i="listen">Escuchar tramo</span></button>
+      </div>
+      <div class="barrow"><span>Whisper</span><div class="track"><canvas id="before" aria-hidden="true"></canvas></div><strong id="rawTime">4,48 s</strong></div>
+      <div class="barrow"><span data-i="mfa">Con MFA</span><div class="track"><canvas id="after" aria-hidden="true"></canvas></div><strong id="alignedTime">5,60 s</strong></div>
+      <p class="explain" aria-live="polite" id="note"></p>
+    </section>
+    <div class="files">
+      <span data-i="download">Descargar</span>
+      <a href="demo/subtitles.srt" download>SRT ↓</a>
+      <a href="demo/subtitles.vtt" download>WebVTT ↓</a>
+      <a href="demo/timings.json" download>JSON ↓</a>
+      <a href="demo/speech.wav" download>WAV ↓</a>
+    </div>
+    <details>
+      <summary data-i="about">Cómo se generó esta prueba</summary>
+      <p data-i="method">Piper generó la voz en español. Whisper Base produjo el texto y los tiempos iniciales. MFA alineó la transcripción con el audio. El reproductor utiliza los resultados guardados.</p>
+      <p data-i="limits">La diferencia entre tiempos indica un desplazamiento. Para medir el error haría falta una referencia independiente.</p>
+      <a href="https://github.com/pablosalme/subtitle-alignment/blob/main/subtitle_sync/alignment.py" data-i="logic">Ver la lógica de alineación en Python ↗</a>
+    </details>
+    <details>
+      <summary data-i="original">Experimento original con ElevenLabs Scribe</summary>
+      <p data-i="history">En otra grabación de 21 palabras, comparé Scribe y MFA con una referencia acústica automática. El error absoluto medio pasó de 43,2 a 19,1 ms. Mejoraron 12 palabras, 2 quedaron igual y 7 empeoraron.</p>
+      <p data-i="caveat">Las mediciones corresponden a una sola toma. El audio y la transcripción originales permanecen privados.</p>
+      <a href="demo/word-errors.csv" download data-i="csv">Descargar los 21 pares de errores en CSV ↓</a>
+    </details>
+  </main>
+  <footer><span>Pablo Salmerón</span><a id="readme" href="https://github.com/pablosalme/subtitle-alignment/blob/main/README.es.md" data-i="reproduce">Reproducir el experimento ↗</a></footer>
+</body>
+</html>
