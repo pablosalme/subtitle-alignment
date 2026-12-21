@@ -13,11 +13,13 @@
 !/subtitle_sync/evaluation.py
 !/subtitle_sync/local.py
 !/subtitle_sync/spanish.py
+!/subtitle_sync/scribe.py
 !/subtitle_sync/words.py
 !/tests/
 !/tests/test_alignment.py
 !/tests/test_delivery.py
 !/tests/test_public_data.py
+!/tests/test_scribe.py
 !/tools/
 !/tools/synthesise.py
 !/docs/

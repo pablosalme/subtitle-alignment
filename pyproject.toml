@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 [project.optional-dependencies]
 asr = ["faster-whisper==1.2.1"]
 synthesis = ["piper-tts==1.9.2"]
+scribe = ["elevenlabs==2.85.0", "httpx==0.29.0"]
 dev = ["ruff==0.12.12"]
 
 [tool.setuptools]

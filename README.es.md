@@ -1,6 +1,6 @@
 # Reconocimiento de voz y sincronización de subtítulos
 
-**[Probar la demo con audio](https://pablosalme.github.io/subtitle-alignment/)** · [Read in English](README.md) · [Código en Python](subtitle_sync/alignment.py) · [Instalar los modelos](MODELS.md)
+**[Probar la demo con audio](https://pablosalme.github.io/subtitle-alignment/)** · [Read in English](README.md) · [ElevenLabs Scribe](#elevenlabs-scribe) · [Código en Python](subtitle_sync/alignment.py) · [Instalar los modelos](MODELS.md)
 
 La transcripción puede ser correcta y el subtítulo aparecer en mitad de una pausa. En este ejemplo de siete segundos, Whisper sitúa el inicio de *llegaremos* en **4,48 s**. Montreal Forced Aligner (MFA) lo sitúa en **5,60 s**. Selecciona la palabra en el reproductor, escucha el tramo y cambia de método.
 
@@ -18,6 +18,22 @@ python3 -m unittest discover -s tests -q
 ```
 
 El programa relaciona las 13 palabras del subtítulo con las 15 de la locución y escribe tres subtítulos en `build/demo/`. Puedes consultar los archivos [SRT](docs/demo/subtitles.srt), [WebVTT](docs/demo/subtitles.vtt) y [las decisiones por palabra](docs/demo/timings.json). Para volver a transcribir el [WAV](docs/demo/speech.wav) y ejecutar MFA en CPU, sigue la [guía de modelos](MODELS.md).
+
+## ElevenLabs Scribe
+
+En el editor original usé Scribe v2 para transcribir grabaciones. El [adaptador en Python](subtitle_sync/scribe.py) pide tiempos por palabra en español con el [SDK de ElevenLabs](https://elevenlabs.io/docs/es/api-reference/speech-to-text/convert). Solo conserva las palabras y sus intervalos. La demo del navegador utiliza Whisper.
+
+La [prueba de integración](tests/test_scribe.py) ejecuta el SDK real con un transporte HTTP en memoria. Comprueba los campos de la petición, devuelve una respuesta simulada para la primera frase y une `50` y `%` para alinearlos con «cincuenta por ciento». Rechaza palabras sin tiempos o con solapamientos. Los tiempos ficticios sirven para probar el código, sin medir la precisión del modelo.
+
+Una vez instaladas las dependencias opcionales, la prueba funciona sin cuenta, conexión ni créditos.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[scribe]"
+.venv/bin/python -m unittest discover -s tests -p test_scribe.py -v
+```
+
+La prueba utiliza un cliente simulado. Si se llama al adaptador con un cliente conectado, el audio se envía a ElevenLabs y puede generar costes. El reproductor y los comandos habituales funcionan sin ese adaptador.
 
 ## El problema técnico
 

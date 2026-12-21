@@ -1,6 +1,6 @@
 # Speech recognition and subtitle alignment
 
-**[Try the audio demo](https://pablosalme.github.io/subtitle-alignment/?lang=en)** · [Leer en español](README.es.md) · [Python implementation](subtitle_sync/alignment.py) · [Local model setup](MODELS.md)
+**[Try the audio demo](https://pablosalme.github.io/subtitle-alignment/?lang=en)** · [Leer en español](README.es.md) · [ElevenLabs Scribe](#elevenlabs-scribe) · [Python implementation](subtitle_sync/alignment.py) · [Local model setup](MODELS.md)
 
 A transcript can be correct while the subtitle appears during a pause. In this seven-second Spanish example, Whisper places *llegaremos* at **4.48 s**. Montreal Forced Aligner (MFA) places it at **5.60 s**. Select the word in the player, replay the excerpt and switch between the two timings.
 
@@ -18,6 +18,22 @@ python3 -m unittest discover -s tests -q
 ```
 
 The replay matches 13 displayed words to 15 spoken tokens and writes three cues to `build/demo/`. Inspect the released [SRT](docs/demo/subtitles.srt), [WebVTT](docs/demo/subtitles.vtt) and [word-by-word decisions](docs/demo/timings.json). To transcribe the [WAV](docs/demo/speech.wav) again and run MFA on a CPU, follow the [model instructions](MODELS.md).
+
+## ElevenLabs Scribe
+
+My editor transcribed recorded speech with Scribe v2. The public [Python adapter](subtitle_sync/scribe.py) uses the [ElevenLabs SDK](https://elevenlabs.io/docs/api-reference/speech-to-text/convert) to request Spanish word timestamps. It keeps only the words and their intervals. The browser demo above uses Whisper.
+
+The [offline integration test](tests/test_scribe.py) exercises the real SDK with an in-memory HTTP transport. It inspects the multipart request, returns a handwritten response for the first sentence and aligns a split `50` and `%` with three spoken tokens. Missing times or overlapping words fail the check. The mock timestamps are test inputs, not accuracy measurements.
+
+After installing the optional dependencies, this test uses no account, network or credits.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[scribe]"
+.venv/bin/python -m unittest discover -s tests -p test_scribe.py -v
+```
+
+Only the test supplies a mock client. Calling the adapter with a live client sends the supplied audio to ElevenLabs and may incur charges. The player and the default CLI do not call this adapter.
 
 ## The engineering problem
 
